@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Priorização de Processos - MEC</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Bibliotecas para geração de PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-highlighter"></i>
+                <div>
+                    <h1>Matriz de Priorização de Processos</h1>
+                    <p>Juízo de Admissibilidade - Corregedoria do MEC</p>
+                </div>
+            </div>
+            <p>Critérios estabelecidos para priorização de processos para análise de admissibilidade de notícias de irregularidades</p>
+        </header>
+        
+        <div class="content">
+            <div class="form-section">
+                <h2 class="section-title"><i class="fas fa-edit"></i> Formulário de Análise</h2>
+                
+                <form id="priorizacaoForm">
+                    <div class="criterion-group">
+                        <h3 class="criterion-title">Critérios Eliminatórios</h3>
+                        <p class="info-box"><strong>Atenção:</strong> Se qualquer critério eliminatório for aplicável, o processo será indicado para arquivamento.</p>
+                        
+                        <div class="form-group">
+                            <label class="required">a) Não Correcional</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="nao-correcional-sim" name="nao-correcional" value="sim">
+                                    <label for="nao-correcional-sim" class="option-label">Sim (aplica-se o critério eliminatório)</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="nao-correcional-nao" name="nao-correcional" value="nao" checked>
+                                    <label for="nao-correcional-nao" class="option-label">Não (não se aplica)</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="required">b) Litispendência Administrativa</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="litispendencia-sim" name="litispendencia" value="sim">
+                                    <label for="litispendencia-sim" class="option-label">Sim (aplica-se o critério eliminatório)</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="litispendencia-nao" name="litispendencia" value="nao" checked>
+                                    <label for="litispendencia-nao" class="option-label">Não (não se aplica)</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="required">c) Incompetência</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="incompetencia-sim" name="incompetencia" value="sim">
+                                    <label for="incompetencia-sim" class="option-label">Sim (aplica-se o critério eliminatório)</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="incompetencia-nao" name="incompetencia" value="nao" checked>
+                                    <label for="incompetencia-nao" class="option-label">Não (não se aplica)</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="criterion-group">
+                        <h3 class="criterion-title">Critérios Classificatórios</h3>
+                        
+                        <div class="form-group">
+                            <label class="required">1. Tipo de Análise <span class="peso-info">Peso: 3</span></label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="tipo-prescrito" name="tipo-analise" value="prescrito">
+                                    <label for="tipo-prescrito" class="option-label">Prescrito (Pontuação: 1)</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="tipo-padrao" name="tipo-analise" value="padrao" checked>
+                                    <label for="tipo-padrao" class="option-label">Padrão (Pontuação: 2)</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="tipo-continuacao" name="tipo-analise" value="continuacao">
+                                    <label for="tipo-continuacao" class="option-label">Continuação (Pontuação: 3)</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="tipo-avocacao" name="tipo-analise" value="avocacao">
+                                    <label for="tipo-avocacao" class="option-label">Avocação (Pontuação: 4)</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="required">2. Condição do Agente Envolvido <span class="peso-info">Peso: 10</span></label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="condicao-apenas-ex-ocupante-comissao" name="condicao-agente" value="apenas-ex-ocupante-comissao">
+                                    <label for="condicao-apenas-ex-ocupante-comissao" class="option-label">Apenas ex-ocupante(s) de cargo(s) em comissão (chefe de divisão, assistente) - Pontuação: 1</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="condicao-servidor-efetivo-comissionado" name="condicao-agente" value="servidor-efetivo-comissionado" checked>
+                                    <label for="condicao-servidor-efetivo-comissionado" class="option-label">Servidor efetivo / Cargo comissionado (chefe de divisão, assistente) - Pontuação: 1,5</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="condicao-apenas-ex-ocupante-nivel-superior" name="condicao-agente" value="apenas-ex-ocupante-nivel-superior">
+                                    <label for="condicao-apenas-ex-ocupante-nivel-superior" class="option-label">Apenas ex-ocupante do cargo de nível 1.10 ou superior - Pontuação: 2</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="condicao-servidor-efetivo-ex-ocupante-nivel-superior" name="condicao-agente" value="servidor-efetivo-ex-ocupante-nivel-superior">
+                                    <label for="condicao-servidor-efetivo-ex-ocupante-nivel-superior" class="option-label">Servidor efetivo ex-ocupante dos cargos de nível 1.10 ou superior - Pontuação: 2,5</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="condicao-ocupante-nivel-superior-exercicio" name="condicao-agente" value="ocupante-nivel-superior-exercicio">
+                                    <label for="condicao-ocupante-nivel-superior-exercicio" class="option-label">Ocupante dos cargos de nível 1.10 ou superior em exercício no cargo - Pontuação: 3</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="required">3. Penalidade Aplicável em Abstrato ao Caso <span class="peso-info">Peso: 5</span></label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="penalidade-advertencia" name="penalidade" value="advertencia">
+                                    <label for="penalidade-advertencia" class="option-label">Advertência (Pontuação: 1)</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="penalidade-suspensao" name="penalidade" value="suspensao" checked>
+                                    <label for="penalidade-suspensao" class="option-label">Suspensão (Pontuação: 2)</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="penalidade-demisao" name="penalidade" value="demisao">
+                                    <label for="penalidade-demisao" class="option-label">Demissão (Pontuação: 3)</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="penalidade-cassacao" name="penalidade" value="cassacao">
+                                    <label for="penalidade-cassacao" class="option-label">Cassação de aposentadoria (Pontuação: 4)</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="required">4. Tempo de Permanência do Processo na CGE <span class="peso-info">Peso: 2</span></label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="tempo-menos-6" name="tempo-permanencia" value="menos-6">
+                                    <label for="tempo-menos-6" class="option-label">Menos de 6 meses (Pontuação: 1)</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="tempo-6-12" name="tempo-permanencia" value="6-12" checked>
+                                    <label for="tempo-6-12" class="option-label">6 a 12 meses (Pontuação: 2)</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="tempo-12-24" name="tempo-permanencia" value="12-24">
+                                    <label for="tempo-12-24" class="option-label">12 a 24 meses (Pontuação: 3)</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="tempo-mais-24" name="tempo-permanencia" value="mais-24">
+                                    <label for="tempo-mais-24" class="option-label">Mais de 24 meses (Pontuação: 4)</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="required">5. Origem da Demanda <span class="peso-info">Peso: 3</span></label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="origem-interna" name="origem-demanda" value="interna">
+                                    <label for="origem-interna" class="option-label">Interna (Pontuação: 1)</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="origem-externa" name="origem-demanda" value="externa" checked>
+                                    <label for="origem-externa" class="option-label">Externa (Pontuação: 2)</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="origem-judicial" name="origem-demanda" value="judicial">
+                                    <label for="origem-judicial" class="option-label">Judicial (Pontuação: 3)</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="required">6. Repercussão do Fato na Mídia <span class="peso-info">Peso: 4</span></label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="midia-nenhuma" name="repercussao-midia" value="nenhuma">
+                                    <label for="midia-nenhuma" class="option-label">Nenhuma (Pontuação: 1)</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="midia-local" name="repercussao-midia" value="local" checked>
+                                    <label for="midia-local" class="option-label">Local/Regional (Pontuação: 2)</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="midia-nacional" name="repercussao-midia" value="nacional">
+                                    <label for="midia-nacional" class="option-label">Nacional (Pontuação: 3)</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="formula-info">
+                        <h4><i class="fas fa-calculator"></i> Fórmula de Cálculo</h4>
+                        <p><strong>Pontuação Total = Σ (Pontuação do Critério × Peso do Critério)</strong></p>
+                        <p>Processos com maior pontuação têm maior prioridade para análise.</p>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" id="calcularBtn" class="btn-primary">
+                            <i class="fas fa-calculator"></i> Calcular Priorização
+                        </button>
+                        <button type="button" id="limparBtn" class="btn-secondary">
+                            <i class="fas fa-redo"></i> Limpar Formulário
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="result-section">
+                <h2 class="section-title"><i class="fas fa-chart-bar"></i> Resultado da Análise</h2>
+                
+                <div id="resultContainer">
+                    <div class="result-box" id="resultBox">
+                        <div class="result-title">Preencha o formulário e clique em "Calcular Priorização"</div>
+                        <p>O resultado da análise aparecerá aqui.</p>
+                        <div class="pontuacao-total">-</div>
+                        <p>Quanto maior a pontuação, maior a prioridade para análise.</p>
+                    </div>
+                    
+                    <div id="detailsContainer" style="display: none;">
+                        <h3 class="section-title"><i class="fas fa-info-circle"></i> Detalhamento da Pontuação</h3>
+                        <div class="criteria-details" id="criteriaDetails">
+                            <!-- Detalhes dos critérios serão inseridos aqui via JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div id="pdfButtonContainer" style="display: none; text-align: center; margin-top: 20px;">
+                        <button type="button" id="gerarPdfBtn" class="btn-primary">
+                            <i class="fas fa-file-pdf"></i> Gerar PDF do Resultado
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="info-box">
+                    <p><strong>Legenda:</strong></p>
+                    <p><strong>Critérios Eliminatórios:</strong> Se algum for aplicável, o processo deve ser arquivado independentemente da pontuação dos critérios classificatórios.</p>
+                    <p><strong>Critérios Classificatórios:</strong> Quanto maior a pontuação total, maior a prioridade do processo para análise.</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Sistema de Priorização de Processos - Corregedoria do MEC</p>
+            <p>Desenvolvido pela Coordenação de Apoio Correcional - CAC</p>
+            <p>© 2026 - Todos os direitos reservados</p>
+        </footer>
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+</html>

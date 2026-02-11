@@ -1,0 +1,20 @@
+# Configuração do Netlify para o Sistema de Priorização
+
+# Build settings (não necessário para site estático puro)
+[build]
+  publish = "."
+  
+# Headers de segurança
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer-when-downgrade"
+
+# Redirecionar para index.html para SPA
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
